@@ -1,0 +1,76 @@
+/* Design tokens. Source of truth: design-system.html. Colors are a strict
+   60/30/10 split (white / ocean / lagoon teal) plus status colors.
+   Font sizes are 16px x 1.618^n only. */
+:root{
+  /* 60 · White */
+  --white: #FFFFFF;
+
+  /* 30 · Ocean */
+  --ocean: #1B2B3A;
+  --ocean-deep: #0E1F32;
+  --ocean-75: #54606B;   /* muted text */
+  --ocean-12: #E4E6E7;   /* borders */
+  --ocean-06: #F1F2F3;   /* card fills (tour cards) */
+  --ocean-04: #F6F7F7;   /* soft fills */
+
+  /* 10 · Lagoon Teal */
+  --teal: #2F7A82;
+  --teal-hover: #25656C;
+  --teal-12: #E6EFF0;
+  --teal-06: #F3F7F8;
+
+  /* Utility (status only) */
+  --success: #2FA562;
+  --warning: #E9A23B;
+  --error: #D63A2F;
+  --info: #2D9CDB;
+  --whatsapp: #1F8F55;
+  --star: #FBBC04;     /* utility: rating stars only */
+
+  /* Fonts */
+  --font-head: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Type scale: 16px × 1.618ⁿ */
+  /* Mobile-first: on phones the two largest roles sit one step lower */
+  --fs-0: 1rem;      /* 16px */
+  --fs-1: 1.618rem;  /* 25.89px */
+  --fs-2: 2.618rem;  /* 41.89px */
+  --fs-3: 2.618rem;  /* 41.89px  (67.77px from 701px) */
+  --fs-4: 4.236rem;  /* 67.77px  (109.66px from 701px) */
+  --lh-body: 1.618;
+
+  /* Shape */
+  --r-sm: 6px;   /* chips */
+  --r-md: 12px;  /* buttons, inputs, cards */
+
+  /* Shadows (ocean-tinted) */
+  --sh-1: 0 1px 2px rgba(27,43,58,.08), 0 2px 6px rgba(27,43,58,.06);
+  --sh-2: 0 6px 18px rgba(27,43,58,.12);
+
+  /* Layout */
+  --container: 1600px; /* wide cap so the gutter is the real side spacing */
+  --gutter: 20px;   /* side padding for all content: 20 phone / 24 tablet / 32 desktop */
+  --header-h: 72px;
+
+  /* Soft navy shadow under primary buttons */
+  --glow-ocean: 0 10px 28px -10px rgba(14,31,50,.75);
+
+  /* Motion */
+  --ease: cubic-bezier(.2,.7,.2,1);
+}
+
+/* Tablet and up */
+@media (min-width: 701px){
+  :root{
+    --fs-3: 4.236rem;  /* 67.77px */
+    --fs-4: 6.854rem;  /* 109.66px */
+    --gutter: 24px;
+    --header-h: 84px;
+  }
+}
+
+/* Desktop */
+@media (min-width: 1280px){
+  :root{ --gutter: 32px; }
+}
