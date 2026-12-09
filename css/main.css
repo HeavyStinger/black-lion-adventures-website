@@ -238,7 +238,7 @@ ul{list-style:none}
   margin:8px 0 32px;
 }
 .hero-ctas{display:flex;flex-direction:column;gap:12px;align-self:stretch}
-.hero-ctas .btn{width:100%}
+.hero-ctas .btn,.book-ctas .btn{width:100%}
 
 .hero-trust{
   display:flex;align-items:center;justify-content:center;gap:16px;
@@ -264,7 +264,7 @@ ul{list-style:none}
   .hero-bg img{object-position:center}
   .hero h1{margin:8px 0 40px}
   .hero-ctas{flex-direction:row;justify-content:center;align-self:auto;gap:16px}
-  .hero-ctas .btn{width:auto}
+  .hero-ctas .btn,.book-ctas .btn{width:auto}
   .hero-trust{gap:24px;margin-top:40px}
   .trust-item--tours{padding-left:24px}
   .trust-label{white-space:nowrap}
@@ -275,10 +275,11 @@ ul{list-style:none}
 /* Tour types. Snorkeling (the main business) is the big photo card.
    Phones: everything stacks. 701px: big card full width, the others as rows.
    1280px: big card left, three rows right. */
-.tour-types{padding:72px 0}
-.tt-head{max-width:720px;margin-bottom:32px}
-.tt-head h2{font-family:var(--font-head);font-weight:400;font-size:var(--fs-3);line-height:1;letter-spacing:.01em}
-.tt-head p{color:var(--ocean-75);margin-top:12px}
+.tour-types,.why,.snorkel{padding:72px 0}
+.hero + .why,.why + .tour-types,.tour-types + .snorkel{padding-top:0}
+.section-head{max-width:720px;margin-bottom:32px}
+.section-head h2,.snorkel h2{font-family:var(--font-head);font-weight:400;font-size:var(--fs-3);line-height:1;letter-spacing:.01em}
+.section-head p{color:var(--ocean-75);margin-top:12px}
 
 .tt-grid{display:grid;grid-template-columns:1fr;gap:16px}
 
@@ -295,10 +296,11 @@ ul{list-style:none}
 .tt-body{grid-area:body;min-width:0;padding:16px 16px 0}
 .tt-title{font-family:var(--font-head);font-weight:400;font-size:var(--fs-1);line-height:1;letter-spacing:.02em}
 .tt-hook{margin-top:2px;line-height:1.4;color:var(--ocean-75)}
-.tt-chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 10px;border-radius:var(--r-sm);background:var(--white);color:var(--teal-hover);font-weight:500;line-height:1.4}
+.tt-chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 10px;border-radius:var(--r-sm);background:var(--ocean);color:var(--white);font-weight:500;line-height:1.4}
 
 .tt-foot{grid-area:foot;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 12px;padding:16px}
 .tt-price{line-height:1;white-space:nowrap}
+.tt-badge{position:absolute;top:16px;left:16px;z-index:1;padding:4px 10px;border-radius:var(--r-sm);background:var(--sun);color:var(--white);font-weight:700;line-height:1.4}
 .tt-price strong{font-size:var(--fs-1);font-weight:700}
 .tt-from{color:var(--ocean-75)}
 .tt-btn{
@@ -325,8 +327,9 @@ ul{list-style:none}
 .tt-featured .tt-card:hover .tt-btn{background:var(--white);color:var(--ocean)}
 
 @media (min-width:701px){
-  .tour-types{padding:96px 0}
-  .tt-head{margin-bottom:40px}
+  .tour-types,.why,.snorkel{padding:96px 0}
+  .hero + .why,.why + .tour-types,.tour-types + .snorkel{padding-top:0}
+  .section-head{margin-bottom:40px}
   .tt-featured .tt-card{aspect-ratio:16/9}
   .tt-featured .tt-body{padding:32px 32px 0}
   .tt-featured .tt-foot{padding:16px 32px 32px}
@@ -341,12 +344,107 @@ ul{list-style:none}
 }
 
 @media (min-width:1280px){
-  .tour-types{padding:128px 0}
+  .tour-types,.why,.snorkel{padding:128px 0}
+  .hero + .why,.why + .tour-types,.tour-types + .snorkel{padding-top:0}
   .tt-grid{grid-template-columns:1.15fr 1fr;grid-template-rows:repeat(3,auto);gap:24px}
   .tt-featured{grid-row:1 / span 3}
   .tt-featured .tt-card{aspect-ratio:auto;min-height:520px}
 }
 
+/* Why Black Lion: one slim strip between two lines */
+.why-list{border-block:1px solid var(--ocean-12)}
+.why-list li{display:grid;grid-template-columns:auto 1fr;align-items:center;align-content:start;gap:16px;padding:20px 0}
+.why-list li + li{border-top:1px solid var(--ocean-12)}
+.why-list .bi{flex:none;font-size:var(--fs-2);line-height:1;color:var(--teal)}
+.why-list h2{font-family:var(--font-head);font-weight:400;font-size:var(--fs-1);line-height:1;letter-spacing:.02em}
+.why-list p{margin-top:4px;color:var(--ocean-75)}
+@media (min-width:1024px){
+  .why-list{display:grid;grid-template-columns:repeat(3,1fr)}
+  .why-list li{padding:32px 32px 32px 0}
+  .why-list li + li{border-top:0;border-left:1px solid var(--ocean-12);padding-left:32px}
+}
+
+.snorkel{container-type:inline-size;overflow-x:clip}
+.snorkel .container{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr;gap:32px}
+.snorkel .container::before{
+  --shark:clamp(160px,24cqw,360px);
+  --from:calc(-1 * (var(--shark) + var(--gutter) + (100cqw - min(100cqw,var(--container))) / 2));
+  content:"";position:absolute;z-index:-1;grid-row:3;grid-column:1;
+  inset-block:0;left:0;margin-block:auto;
+  width:var(--shark);height:calc(var(--shark) * 276.6 / 598.3);
+  background:var(--teal);opacity:.18;
+  -webkit-mask:url("../images/shark.svg") no-repeat center / contain;
+  mask:url("../images/shark.svg") no-repeat center / contain;
+  animation:swim 30s linear infinite;
+}
+@keyframes swim{
+  0%{translate:var(--from) 0;scale:-1 1}
+  49.9%{translate:100cqw 0;scale:-1 1}
+  50%{translate:100cqw 0;scale:1 1}
+  100%{translate:var(--from) 0;scale:1 1}
+}
+.snorkel-media{display:block;aspect-ratio:4/3}
+.snorkel-media img{display:block;width:100%;height:100%;object-fit:cover;border-radius:var(--r-md)}
+.snorkel-copy > p{color:var(--ocean-75)}
+.snorkel-list{display:grid;gap:24px;margin-top:32px}
+.snorkel-list li{display:grid;grid-template-columns:auto 1fr;gap:16px}
+.snorkel-list .bi{font-size:var(--fs-2);line-height:1;color:var(--teal)}
+.snorkel-list h3{font-family:var(--font-head);font-weight:400;font-size:var(--fs-1);line-height:1;letter-spacing:.02em}
+.snorkel-list p{margin-top:4px;color:var(--ocean-75)}
+@media (min-width:701px){ .snorkel-media{aspect-ratio:16/9} }
+@media (min-width:1024px){
+  .snorkel .container{grid-template-columns:1fr 1fr;grid-template-areas:"title title" "media copy";column-gap:64px;row-gap:40px}
+  .snorkel h2{grid-area:title}
+  .snorkel-media{grid-area:media;aspect-ratio:auto;min-height:420px}
+  .snorkel-copy{grid-area:copy;align-self:center}
+  .snorkel .container::before{grid-row:2;grid-column:1 / -1}
+}
+
+.book{position:relative;isolation:isolate;padding:72px 0;background:var(--ocean);color:var(--white)}
+.book::before{content:"";position:absolute;inset:0;z-index:-1;background:url("../images/lion-mark.svg") no-repeat right 4% center / auto 100%;opacity:.08}
+.book .section-head{margin-bottom:0}
+.book .section-head p{max-width:46ch;color:rgba(255,255,255,.8)}
+.book-ctas{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.book-ctas .bi{font-size:1.25em}
+@media (min-width:701px){
+  .book{padding:96px 0}
+  .book-ctas{flex-direction:row;flex-wrap:wrap}
+}
+@media (min-width:1024px){
+  .book .container{display:grid;grid-template-columns:1fr auto;align-items:center;gap:48px}
+  .book-ctas{margin-top:0}
+}
+@media (min-width:1280px){ .book{padding:128px 0} }
+
+.site-footer{padding:64px 0 24px;background:var(--white);color:var(--ocean)}
+.footer-top{display:grid;grid-template-columns:1fr 1fr;gap:40px 24px}
+.footer-about,.footer-contact{grid-column:1 / -1}
+.footer-brand{display:inline-flex;align-items:center;gap:12px;color:var(--ocean);text-decoration:none}
+.footer-brand img{display:block;width:48px;height:48px}
+.footer-brand span{font-family:var(--font-head);font-size:var(--fs-1);line-height:1;letter-spacing:.02em}
+.footer-about p{max-width:36ch;margin-top:20px;color:var(--ocean-75)}
+.site-footer h2{margin-bottom:16px;font-size:var(--fs-0);font-weight:700;line-height:1.2;color:var(--ocean-75)}
+.site-footer ul{display:grid;gap:12px}
+.site-footer a{color:var(--ocean);text-decoration:none}
+.site-footer ul a:hover{text-decoration:underline;text-underline-offset:4px}
+.footer-contact{font-style:normal}
+.footer-contact li{display:flex;align-items:center;gap:12px}
+.footer-contact .bi{font-size:1.25em;line-height:1;color:var(--teal)}
+.footer-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:48px;padding-top:20px;border-top:1px solid var(--ocean-12);color:var(--ocean-75)}
+.footer-legal p:last-child{color:var(--ocean)}
+.footer-legal a{text-decoration:underline;text-underline-offset:4px}
+.footer-legal a:hover{text-decoration:none}
+@media (min-width:701px){
+  .site-footer{padding:96px 0 24px}
+  .footer-top{grid-template-columns:repeat(3,1fr)}
+  .footer-contact{grid-column:auto}
+}
+@media (min-width:1024px){
+  .footer-top{grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:48px}
+  .footer-about{grid-column:auto}
+}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .snorkel .container::before{display:none}
 }
