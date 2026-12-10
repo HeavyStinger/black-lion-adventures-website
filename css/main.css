@@ -97,6 +97,7 @@ ul{list-style:none}
 .site-nav{
   position:fixed;inset:var(--header-h) 0 0 0;
   background:var(--white);color:var(--ocean);
+  border-top:1px solid var(--ocean-12); /* the line under the header while the menu is open */
   padding:8px var(--gutter) calc(var(--gutter) + env(safe-area-inset-bottom));
   display:flex;flex-direction:column;
   overflow-y:auto;
@@ -104,7 +105,6 @@ ul{list-style:none}
   transition:opacity .25s var(--ease),transform .25s var(--ease),visibility .25s;
 }
 .site-nav.is-open{opacity:1;visibility:visible;transform:none}
-.nav-links li{border-bottom:1px solid var(--ocean-12)}
 .nav-links a{
   position:relative;display:block;
   padding:20px 0 12px;
@@ -127,13 +127,12 @@ ul{list-style:none}
   .menu-toggle{display:none}
   .site-nav{
     position:static;inset:auto;
-    margin-left:auto;padding:0;
+    margin-left:auto;padding:0;border:0;
     flex-direction:row;align-items:center;
     background:none;color:var(--nav-fg);
     opacity:1;visibility:visible;transform:none;overflow:visible;
   }
   .nav-links{display:flex;align-items:center;gap:4px}
-  .nav-links li{border:0}
   .nav-links a{padding:8px 12px;font-size:var(--fs-0);color:var(--nav-link)}
   .nav-links a:hover,.nav-links a[aria-current="page"]{color:var(--nav-link-hover)}
   .nav-links a[aria-current="page"]::after{
@@ -298,22 +297,22 @@ ul{list-style:none}
 .tt-grid{display:grid;grid-template-columns:1fr;gap:16px}
 
 .tt-card{
-  position:relative;isolation:isolate;height:100%;overflow:hidden;container-type:inline-size;
+  position:relative;isolation:isolate;height:100%;overflow:hidden;container-type:inline-size;padding:20px;
   display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr auto;grid-template-areas:"media" "body" "foot";
   border-radius:var(--r-md);background:var(--white);color:inherit;text-decoration:none;
   box-shadow:0 12px 32px -14px rgba(27,43,58,.22),0 2px 8px rgba(27,43,58,.06);transition:box-shadow .3s var(--ease);
 }
 .tt-card:hover{box-shadow:0 16px 36px -14px rgba(27,43,58,.28),0 2px 8px rgba(27,43,58,.08)}
-.tt-media{grid-area:media;position:relative;aspect-ratio:16/9;overflow:hidden}
+.tt-media{grid-area:media;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r-md)}
 .tt-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)} /* absolute so the photo never sets the row height */
 .tt-card:hover .tt-media img{transform:scale(1.05)}
-.tt-body{grid-area:body;min-width:0;padding:16px 16px 0}
+.tt-body{grid-area:body;min-width:0;padding:16px 0 0}
 .tt-title{font-family:var(--font-head);font-weight:400;font-size:var(--fs-1);line-height:1;letter-spacing:.02em}
 .tt-hook{margin-top:2px;line-height:1.4;color:var(--ocean-75)}
 .tt-chip{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:4px 10px;border-radius:var(--r-sm);background:var(--white);color:var(--ocean);box-shadow:var(--sh-chip);font-weight:500;line-height:1.4}
 .tt-chip .bi{color:var(--teal)}
 
-.tt-foot{grid-area:foot;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 12px;padding:16px}
+.tt-foot{grid-area:foot;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 12px;padding:16px 0 0}
 .tt-price{line-height:1;white-space:nowrap}
 .tt-badge{position:absolute;top:16px;left:16px;z-index:1;padding:4px 10px;border-radius:var(--r-sm);background:var(--sun);color:var(--white);font-weight:700;line-height:1.4}
 .tt-price strong{font-size:var(--fs-1);font-weight:700}
@@ -331,7 +330,7 @@ ul{list-style:none}
 @container (max-width:340px){ .tt-btn{width:100%;justify-content:center;margin-left:0} }
 @container (max-width:380px){ .tt-featured .tt-btn{width:100%;justify-content:center;margin-left:0} }
 
-.tt-featured .tt-card{aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:flex-end;background:var(--ocean);color:var(--white)}
+.tt-featured .tt-card{padding:0;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:flex-end;background:var(--ocean);color:var(--white)}
 .tt-featured .tt-media{position:absolute;inset:0;z-index:-2;aspect-ratio:auto}
 .tt-featured .tt-card::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(14,31,50,.92) 0%,rgba(14,31,50,.6) 45%,rgba(14,31,50,0) 75%)}
 .tt-featured .tt-body{padding:20px 20px 0}
@@ -348,10 +347,10 @@ ul{list-style:none}
   .tt-featured .tt-card{aspect-ratio:16/9}
   .tt-featured .tt-body{padding:32px 32px 0}
   .tt-featured .tt-foot{padding:16px 32px 32px}
-  .tt-card{grid-template-columns:38% 1fr;grid-template-rows:1fr auto;grid-template-areas:"media body" "media foot"}
+  .tt-card{padding:24px;grid-template-columns:38% 1fr;grid-template-rows:1fr auto;grid-template-areas:"media body" "media foot"}
   .tt-media{aspect-ratio:auto}
-  .tt-body{padding:20px 20px 0}
-  .tt-foot{padding:16px 20px 20px}
+  .tt-body{padding:0 0 0 20px}
+  .tt-foot{padding:16px 0 0 20px}
 }
 
 @media (min-width:1024px){
@@ -390,10 +389,10 @@ ul{list-style:none}
   background:var(--teal);opacity:.18;
   -webkit-mask:url("../images/lionfish.svg") no-repeat center / contain;
   mask:url("../images/lionfish.svg") no-repeat center / contain;
-  animation:swim 34s linear infinite;
+  animation:swim 60s linear infinite;
 }
 .snorkel .container::before{--fish:clamp(120px,15cqw,220px);--y:-55%}
-.snorkel .container::after{--fish:clamp(90px,11cqw,160px);--y:75%;animation-duration:26s;animation-delay:-13s}
+.snorkel .container::after{--fish:clamp(90px,11cqw,160px);--y:75%;animation-duration:46s;animation-delay:-23s}
 @keyframes swim{
   0%{translate:var(--from) var(--y);scale:-1 1}
   49.9%{translate:100cqw var(--y);scale:-1 1}
@@ -423,9 +422,7 @@ ul{list-style:none}
 .tours + .more-tours,.detail + .more-tours{padding-top:0}
 .tours-compact{--rows:5}
 .more-grid{display:grid;grid-template-columns:1fr;gap:16px}
-.more-grid .tt-card{padding:20px}
-.more-grid .tt-media{border-radius:var(--r-md)}
-.more-grid .tt-body{display:flex;flex-direction:column;align-items:flex-start;padding:16px 0 0}
+.more-grid .tt-body{display:flex;flex-direction:column;align-items:flex-start}
 .more-grid .tt-hook{margin-bottom:10px}
 .more-grid .tt-chip{margin-top:auto}
 .more-grid .tt-foot{padding:40px 0 0}
@@ -483,8 +480,6 @@ ul{list-style:none}
 @media (min-width: 701px){
   .tours,.detail,.more-tours{padding:96px 0}
   .tours + .more-tours,.detail + .more-tours{padding-top:0}
-  .more-grid .tt-card{padding:24px}
-  .more-grid .tt-body{padding:0 0 0 20px}
   .more-grid .tt-foot{padding:40px 0 0 20px}
   .tour{padding:24px}
   .tour-stops img{aspect-ratio:4/3}
