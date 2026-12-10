@@ -31,3 +31,34 @@
   window.addEventListener('scroll', updateHeader, { passive: true });
   updateHeader();
 })();
+
+/* Decorative swimmers on the tour cards swim behind the content. Each pass they pick a
+   random height in the card's text areas (not behind the photos) and the opposite direction.
+   The manatee only uses the lower area, the tarpon use both. */
+document.querySelectorAll('.swimmer').forEach((fish) => {
+  const card = fish.closest('.tour');
+
+  function setHeight() {
+    const cardBox = card.getBoundingClientRect();
+    const media = card.querySelector('.tour-media').getBoundingClientRect();
+    const stops = card.querySelector('.tour-stops ol').getBoundingClientRect();
+    const bands = [
+      [media.bottom - cardBox.top, stops.top - cardBox.top],
+      [stops.bottom - cardBox.top, cardBox.height - 24],
+    ].slice(fish.matches('.swimmer-manatee') ? 1 : 0).map(([start, end]) => [start, Math.max(0, end - start - fish.offsetHeight)]);
+
+    let pick = Math.random() * bands.reduce((sum, band) => sum + band[1], 0);
+    let y = bands[0][0];
+    for (const [start, room] of bands) {
+      if (pick <= room) { y = start + pick; break; }
+      pick -= room;
+    }
+    fish.style.setProperty('--y', Math.round(y) + 'px');
+  }
+
+  setHeight();
+  fish.addEventListener('animationiteration', () => {
+    setHeight();
+    fish.classList.toggle('is-rtl');
+  });
+});
