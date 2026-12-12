@@ -34,18 +34,22 @@
 
 /* Decorative swimmers on the tour cards swim behind the content. Each pass they pick a
    random height in the card's text areas (not behind the photos) and the opposite direction.
-   The manatee only uses the lower area, the tarpon use both. */
+   The manatee only uses the lower area, the others use every free area. Cards without
+   stops have one free area, from the photo down to the bottom. */
 document.querySelectorAll('.swimmer').forEach((fish) => {
   const card = fish.closest('.tour');
 
   function setHeight() {
     const cardBox = card.getBoundingClientRect();
     const media = card.querySelector('.tour-media').getBoundingClientRect();
-    const stops = card.querySelector('.tour-stops ol').getBoundingClientRect();
-    const bands = [
+    const stopList = card.querySelector('.tour-stops ol');
+    const stops = stopList && stopList.getBoundingClientRect();
+    const bands = (stops ? [
       [media.bottom - cardBox.top, stops.top - cardBox.top],
       [stops.bottom - cardBox.top, cardBox.height - 24],
-    ].slice(fish.matches('.swimmer-manatee') ? 1 : 0).map(([start, end]) => [start, Math.max(0, end - start - fish.offsetHeight)]);
+    ] : [
+      [media.bottom - cardBox.top, cardBox.height - 24],
+    ]).slice(fish.matches('.swimmer-manatee') ? 1 : 0).map(([start, end]) => [start, Math.max(0, end - start - fish.offsetHeight)]);
 
     let pick = Math.random() * bands.reduce((sum, band) => sum + band[1], 0);
     let y = bands[0][0];

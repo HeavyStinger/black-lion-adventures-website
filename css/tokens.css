@@ -42,12 +42,17 @@
   --lh-body: 1.618;
 
   /* Shape */
-  --r-sm: 6px;   /* chips */
+  --r-sm: 6px;
+  --r-pill: 999px; /* chips */
   --r-md: 12px;  /* buttons, inputs, cards */
 
   /* Shadows (ocean-tinted) */
   --sh-1: 0 1px 2px rgba(27,43,58,.08), 0 2px 6px rgba(27,43,58,.06);
   --sh-2: 0 6px 18px rgba(27,43,58,.12);
+  --chip-blue-bg: #DCEAFB;   --chip-blue-fg: #1F4E8C;
+  --chip-green-bg: #DAF3E2;  --chip-green-fg: #1D6A38;
+  --chip-yellow-bg: #FCEFC2; --chip-yellow-fg: #7A5800;
+  --chip-red-bg: #FADCDC;    --chip-red-fg: #9B2226;
   --sh-chip: 0 6px 18px rgba(27,43,58,.12), 0 1px 2px rgba(27,43,58,.05);
 
   /* Layout */
